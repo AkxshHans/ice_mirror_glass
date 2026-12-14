@@ -61,7 +61,7 @@ html.js-fallback .loader{display:none}
 @media(min-width:1180px){.rail{display:block}}
 .nav{position:fixed;left:0;right:0;top:0;z-index:100;height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;padding:0 var(--m);background:rgba(255,255,255,.94);border-bottom:1px solid var(--rule);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px)}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.03em;font-size:17px;line-height:1}
-.brand img{width:clamp(130px,16vw,190px);height:auto}
+.brand img{height:clamp(34px,5vw,42px);width:auto}
 .nav-links{display:none;gap:28px}
 .nav-links a{position:relative;padding:6px 0}
 .nav-links a::after,.ulink::after{content:"";position:absolute;left:0;right:0;bottom:1px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
@@ -304,18 +304,37 @@ html.encl-on .encl-track{overflow:visible;scroll-snap-type:none;will-change:tran
   .vcard:nth-child(even) .vwrap{margin-left:auto}
   .vcard:nth-child(even) figcaption{justify-content:flex-end}
 }
+
+/* book modal */
+.modal-back{position:fixed;inset:0;z-index:260;background:rgba(1,1,1,.55);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .35s}
+.modal-back.show{opacity:1;pointer-events:auto}
+.modal-back[hidden]{display:none}
+.modal{position:relative;background:#fff;border-radius:24px;max-width:460px;width:100%;max-height:88vh;overflow:auto;padding:clamp(24px,4vw,40px);transform:translateY(16px) scale(.98);transition:transform .4s var(--ease)}
+.modal-back.show .modal{transform:none}
+.modal-x{position:absolute;right:16px;top:16px;width:34px;height:34px;border-radius:50%;background:var(--band);font-size:20px;line-height:1;display:grid;place-items:center;transition:background .25s,color .25s}
+.modal-x:hover{background:var(--ink);color:#fff}
+.modal h3{font-weight:800;letter-spacing:-.04em;line-height:.95}
+.modal .d{font-size:15px;color:var(--ink-soft);line-height:1.4}
+.f-row{display:grid;gap:8px;margin-bottom:14px}
+.f-row input,.f-row textarea{width:100%;background:var(--panel);border:0;border-radius:4px;padding:13px 15px;font:inherit;font-size:16px;color:var(--ink)}
+.f-row textarea{min-height:88px;resize:vertical}
+.f-row input::placeholder,.f-row textarea::placeholder{color:#5b6b7b}
+.f-row input:focus-visible,.f-row textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.modal .actions{margin-top:6px;flex-wrap:wrap}
+.modal-direct{margin-top:16px;font-size:12px}
+body.modal-open{overflow:hidden}
 html.is-reduced *{scroll-behavior:auto!important}
 noscript .loader,.noscript-hide{display:none}
 </style>
 <noscript><style>.loader{display:none!important}.float{opacity:1;transform:none;pointer-events:auto}</style></noscript>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Ice Mirror & Glass Inc.","description":"Architectural glass and bespoke mirrors. Ontario's premier glass specialist. Residential and commercial.","address":{"@type":"PostalAddress","streetAddress":"Holyoake Crescent","addressLocality":"Etobicoke, Toronto","addressRegion":"ON","postalCode":"M9W 6G9","addressCountry":"CA"},"sameAs":["https://www.instagram.com/ice_mirror_and_glass_inc","https://linktr.ee/Icemirrorandglasstiktok"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Ice Mirror & Glass Inc.","description":"Architectural glass and bespoke mirrors. Ontario's premier glass specialist. Residential and commercial.","address":{"@type":"PostalAddress","streetAddress":"Holyoake Crescent","addressLocality":"Etobicoke, Toronto","addressRegion":"ON","postalCode":"M9W 6G9","addressCountry":"CA"},"sameAs":["https://www.instagram.com/ice_mirror_and_glass_inc","https://linktr.ee/Icemirrorandglasstiktok","https://www.tiktok.com/@iceglassinc"]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <div class="loader" id="loader" aria-hidden="true">
   <div class="loader-in">
-    <img src="assets/logo-full.png" alt="Ice Mirror &amp; Glass Inc.">
+    <img src="assets/logo-v4.png" alt="Ice Mirror &amp; Glass Inc.">
     <div class="loader-word" id="ldWord"><span>Ice Mirror &amp; Glass</span></div>
     <div class="loader-bar"><i id="ldBar"></i></div>
   </div>
@@ -327,12 +346,12 @@ noscript .loader,.noscript-hide{display:none}
 <div class="cursor" id="cursor" aria-hidden="true"></div>
 
 <header class="nav" id="nav">
-  <a class="brand" href="#top" aria-label="Ice Mirror &amp; Glass Inc., home"><img src="assets/logo-full.png" alt="Ice Mirror &amp; Glass Inc."><span class="sr">Ice Mirror &amp; Glass</span></a>
+  <a class="brand" href="#top" aria-label="Ice Mirror &amp; Glass Inc., home"><img src="assets/logo-v4.png" alt="Ice Mirror &amp; Glass Inc."><span class="sr">Ice Mirror &amp; Glass</span></a>
   <nav class="nav-links label" aria-label="Primary">
     <a href="#services">Services</a><a href="#work">Work</a><a href="#spaces">Spaces</a><a href="#brief">Brief</a><a href="#visit">Visit</a>
   </nav>
   <div class="nav-right">
-    <a class="pill" href="https://linktr.ee/Icemirrorandglasstiktok?utm_source=ig&amp;utm_medium=social&amp;utm_content=link_in_bio" target="_blank" rel="noopener" data-magnetic>Book now</a>
+    <button type="button" class="pill" data-magnetic data-open-book aria-haspopup="dialog">Book now</button>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sheet" aria-label="Menu"><i></i><i></i></button>
   </div>
 </header>
@@ -343,9 +362,9 @@ noscript .loader,.noscript-hide{display:none}
   <p class="label soft">Holyoake Crescent, Etobicoke<br>Toronto, Ontario M9W 6G9</p>
 </div>
 
-<a class="float" id="float" href="https://linktr.ee/Icemirrorandglasstiktok?utm_source=ig&amp;utm_medium=social&amp;utm_content=link_in_bio" target="_blank" rel="noopener" aria-label="Book now, opens Linktree in a new tab">
-  <img src="assets/logo-icon-opt.png" alt=""><span><b>Book now</b><small>Via Linktree</small></span><span class="arr" aria-hidden="true">&#8599;</span>
-</a>
+<button type="button" class="float" id="float" data-open-book aria-haspopup="dialog" aria-label="Book now, opens a contact form">
+  <img src="assets/logo-icon-opt.png" alt=""><span><b>Book now</b><small>WhatsApp, call or email</small></span><span class="arr" aria-hidden="true">&#8599;</span>
+</button>
 
 <main id="main">
 
@@ -495,6 +514,7 @@ noscript .loader,.noscript-hide{display:none}
       <div class="actions">
         <button type="button" class="pill" id="bCopy">Copy brief</button>
         <a class="pill ghost" href="https://www.instagram.com/ice_mirror_and_glass_inc?utm_source=qr" target="_blank" rel="noopener">Instagram &#8599;</a>
+        <a class="pill ghost" href="https://www.tiktok.com/@iceglassinc?_r=1&amp;_t=ZS-9CCeevYaJj2" target="_blank" rel="noopener">TikTok &#8599;</a>
         <a class="pill ghost" href="https://linktr.ee/Icemirrorandglasstiktok?utm_source=ig&amp;utm_medium=social&amp;utm_content=link_in_bio" target="_blank" rel="noopener">Linktree &#8599;</a>
         <span class="toast" id="bToast" role="status"></span>
       </div>
@@ -505,13 +525,13 @@ noscript .loader,.noscript-hide{display:none}
 <!-- VISIT -->
 <section class="visit" id="visit">
   <p class="label soft">[Visit &amp; book]</p>
-  <a class="book" href="https://linktr.ee/Icemirrorandglasstiktok?utm_source=ig&amp;utm_medium=social&amp;utm_content=link_in_bio" target="_blank" rel="noopener" data-magnetic aria-label="Book now, opens Linktree in a new tab">
+  <button type="button" class="book" data-magnetic data-open-book aria-haspopup="dialog" aria-label="Book now, opens a contact form">
     <span class="display" data-lines>Book now</span><span class="circ" aria-hidden="true">&#8599;</span>
-  </a>
+  </button>
   <div class="cols">
-    <div class="col"><p class="label soft">Studio</p><p>Ice Mirror &amp; Glass Inc.<br>Holyoake Crescent<br>Etobicoke, Toronto<br>Ontario M9W 6G9</p></div>
+    <div class="col"><p class="label soft">Studio</p><p>Ice Mirror &amp; Glass Inc.<br>Holyoake Crescent<br>Etobicoke, Toronto<br>Ontario M9W 6G9</p><p style="margin-top:14px"><a class="ulink" href="tel:+19053029592">+1 (905) 302-9592</a></p><p style="margin-top:8px"><a class="ulink" href="mailto:icemirrorandglass@gmail.com">icemirrorandglass@gmail.com</a></p></div>
     <div class="col"><p class="label soft">Based in</p><div class="areas"><span>Etobicoke</span><span>Toronto</span><span>Ontario</span></div><p class="label soft" style="margin-top:14px">Find us</p><a class="ulink" href="https://maps.google.com/?q=ICE%20MIRROR%20%26%20GLASS%20INC.,%20Holyoake%20Crescent,%20Etobicoke,%20ON&amp;ftid=0x882b3b00376d3175:0x8f140b872d7bf9f9&amp;entry=gps&amp;shh=CAE&amp;lucs=,94231188,100821559,47071704,94218641,100849095,100838877,121816461,100798797&amp;g_st=iwb" target="_blank" rel="noopener">Open in Google Maps &#8599;</a></div>
-    <div class="col"><p class="label soft">Follow &amp; links</p><a class="ulink" href="https://www.instagram.com/ice_mirror_and_glass_inc?utm_source=qr" target="_blank" rel="noopener">Instagram &#8599;</a><a class="ulink" href="https://linktr.ee/Icemirrorandglasstiktok?utm_source=ig&amp;utm_medium=social&amp;utm_content=link_in_bio" target="_blank" rel="noopener">Linktree &#8599;</a></div>
+    <div class="col"><p class="label soft">Follow &amp; links</p><a class="ulink" href="https://www.instagram.com/ice_mirror_and_glass_inc?utm_source=qr" target="_blank" rel="noopener">Instagram &#8599;</a><a class="ulink" href="https://www.tiktok.com/@iceglassinc?_r=1&amp;_t=ZS-9CCeevYaJj2" target="_blank" rel="noopener">TikTok &#8599;</a><a class="ulink" href="https://linktr.ee/Icemirrorandglasstiktok?utm_source=ig&amp;utm_medium=social&amp;utm_content=link_in_bio" target="_blank" rel="noopener">Linktree &#8599;</a></div>
   </div>
   <footer class="foot">
     <div class="mega display" aria-label="Ice Mirror and Glass Inc."><span class="m"><span>Ice Mirror</span></span><span class="m"><span>&amp; Glass Inc.</span></span></div>
@@ -520,6 +540,25 @@ noscript .loader,.noscript-hide{display:none}
 </section>
 <div class="pad-b"></div>
 </main>
+
+<div class="modal-back" id="bookBack" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="bookTitle">
+    <button class="modal-x" id="bookClose" type="button" aria-label="Close">&times;</button>
+    <p class="label soft">[Book now]</p>
+    <h3 id="bookTitle" class="display" style="font-size:clamp(30px,5.4vw,48px)">Let&rsquo;s talk</h3>
+    <p class="d">Fill this in, then send it on WhatsApp or by email.</p>
+    <form id="bookForm">
+      <div class="f-row"><label class="fl" for="kName">Name</label><input type="text" id="kName" placeholder="Your name"></div>
+      <div class="f-row"><label class="fl" for="kPhone">Phone</label><input type="text" id="kPhone" placeholder="Your phone number"></div>
+      <div class="f-row"><label class="fl" for="kMsg">Message</label><textarea id="kMsg" placeholder="What do you need?"></textarea></div>
+    </form>
+    <div class="actions">
+      <button type="button" class="pill" id="kWa">Send on WhatsApp</button>
+      <button type="button" class="pill ghost" id="kMail">Send by email</button>
+    </div>
+    <p class="label soft modal-direct">Or reach us directly: <a class="ulink" href="tel:+19053029592">+1 (905) 302-9592</a> &bull; <a class="ulink" href="mailto:icemirrorandglass@gmail.com">icemirrorandglass@gmail.com</a></p>
+  </div>
+</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -542,6 +581,47 @@ noscript .loader,.noscript-hide{display:none}
         if(v.paused){v.dataset.manual='0';var p=v.play();if(p&&p.catch)p.catch(function(){});b.textContent='Pause';b.setAttribute('aria-label','Pause video');}
         else{v.dataset.manual='1';v.pause();b.textContent='Play';b.setAttribute('aria-label','Play video');}
       });
+    });
+  })();
+
+  /* book now: simple modal -> WhatsApp or email */
+  (function(){
+    var back=document.getElementById('bookBack');if(!back)return;
+    var closeBtn=document.getElementById('bookClose');
+    var openers=[].slice.call(document.querySelectorAll('[data-open-book]'));
+    var lastFocus=null;
+    function open(){
+      lastFocus=document.activeElement;
+      back.hidden=false;
+      requestAnimationFrame(function(){back.classList.add('show');});
+      document.body.classList.add('modal-open');
+      var f=document.getElementById('kName');if(f)f.focus();
+    }
+    function close(){
+      back.classList.remove('show');
+      document.body.classList.remove('modal-open');
+      setTimeout(function(){back.hidden=true;},350);
+      if(lastFocus&&lastFocus.focus)lastFocus.focus();
+    }
+    openers.forEach(function(b){b.addEventListener('click',open);});
+    closeBtn.addEventListener('click',close);
+    back.addEventListener('click',function(e){if(e.target===back)close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!back.hidden)close();});
+    function build(){
+      var n=document.getElementById('kName').value.trim();
+      var p=document.getElementById('kPhone').value.trim();
+      var m=document.getElementById('kMsg').value.trim();
+      var t='Hi Ice Mirror & Glass, I would like to book a project.\n';
+      if(n)t+='Name: '+n+'\n';
+      if(p)t+='Phone: '+p+'\n';
+      if(m)t+='Message: '+m+'\n';
+      return t.trim();
+    }
+    document.getElementById('kWa').addEventListener('click',function(){
+      window.open('https://wa.me/19053029592?text='+encodeURIComponent(build()),'_blank');
+    });
+    document.getElementById('kMail').addEventListener('click',function(){
+      location.href='mailto:icemirrorandglass@gmail.com?subject='+encodeURIComponent('Booking request - Ice Mirror & Glass')+'&body='+encodeURIComponent(build());
     });
   })();
   /* brief builder (no library needed) */
